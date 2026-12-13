@@ -1,0 +1,21 @@
+{
+  "domain": "redireccion_web",
+  "name": "Redirección del puerto 80",
+  "after_dependencies": [
+    "hassio"
+  ],
+  "codeowners": [
+    "@runarorested"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "http"
+  ],
+  "documentation": "https://github.com/runarorested/easyharedirect",
+  "integration_type": "service",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/runarorested/easyharedirect/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "2.0.0"
+}

@@ -1,0 +1,49 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Port 80 redirect",
+        "description": "Sends visits to http://homeassistant.local (port 80) on to the Home Assistant interface's port. It uses the network name and port from the general settings; there is nothing to fill in."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "The redirect is already added."
+    }
+  },
+  "issues": {
+    "port_busy": {
+      "title": "Port {port} redirect is inactive",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "Port {port} redirect is inactive",
+            "description": "The HTTP redirect from [{source}]({source_url}) to [{target}]({target_url}) is inactive.\n\nPort {port} is used by: **{holder}**.\n\nOnce it is free, press \"Check now\". It is also checked when Home Assistant starts and whenever an app starts or stops.",
+            "menu_options": {
+              "check_now": "Check now"
+            }
+          }
+        },
+        "abort": {
+          "still_busy": "Port {port} is still used by: {holder}. The redirect stays inactive.",
+          "not_loaded": "The integration is not loaded."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status": {
+        "name": "Redirect status",
+        "state": {
+          "active": "Active",
+          "inactive": "Inactive"
+        },
+        "state_attributes": {
+          "from": { "name": "From" },
+          "to": { "name": "To" },
+          "used_by": { "name": "Port used by" }
+        }
+      }
+    }
+  }
+}
