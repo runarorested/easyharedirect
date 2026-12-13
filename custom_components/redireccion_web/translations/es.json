@@ -1,0 +1,49 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Redirección del puerto 80",
+        "description": "Redirige las visitas a http://homeassistant.local (puerto 80) al puerto de la interfaz de Home Assistant. Usa el nombre de red y el puerto de la configuración general; no hay nada que rellenar."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "La redirección ya está añadida."
+    }
+  },
+  "issues": {
+    "port_busy": {
+      "title": "Redirección del puerto {port} desactivada",
+      "fix_flow": {
+        "step": {
+          "init": {
+            "title": "Redirección del puerto {port} desactivada",
+            "description": "La redirección HTTP de [{source}]({source_url}) a [{target}]({target_url}) está desactivada.\n\nEl puerto {port} está ocupado por: **{holder}**.\n\nCuando lo liberes, pulsa «Comprobar ahora». También se comprueba sola al arrancar Home Assistant y cada vez que se inicia o se para una aplicación.",
+            "menu_options": {
+              "check_now": "Comprobar ahora"
+            }
+          }
+        },
+        "abort": {
+          "still_busy": "El puerto {port} sigue ocupado por: {holder}. La redirección sigue desactivada.",
+          "not_loaded": "La integración no está cargada."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status": {
+        "name": "Estado de la redirección",
+        "state": {
+          "active": "Activada",
+          "inactive": "Desactivada"
+        },
+        "state_attributes": {
+          "from": { "name": "Desde" },
+          "to": { "name": "Hacia" },
+          "used_by": { "name": "Puerto ocupado por" }
+        }
+      }
+    }
+  }
+}
